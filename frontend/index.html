@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="uz" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brand-Lite — Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121a33;
+      --text: #eef2ff;
+      --muted: #9aa7cc;
+      --accent: #4f46e5;
+      --accent-2: #06b6d4;
+      --border: rgba(255, 255, 255, 0.12);
+      --ok: #10b981;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #172347, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1020px; margin: 0 auto; padding: 24px; }
+    header {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 16px;
+    }
+    .brand { font-weight: 800; font-size: 20px; letter-spacing: 0.4px; }
+    nav { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    nav a:hover { color: var(--text); }
+    select, input, textarea, button {
+      font: inherit;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 10px 12px;
+    }
+    .hero { padding: 48px 0 28px; }
+    .hero h1 { font-size: clamp(28px, 5vw, 44px); margin: 0 0 12px; }
+    .hero h1 span { color: var(--accent-2); }
+    .hero p { color: var(--muted); max-width: 680px; margin: 0 0 22px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; text-decoration: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: none; color: #fff; font-weight: 600; padding: 11px 18px;
+    }
+    .btn-ghost {
+      background: transparent; border: 1px solid var(--border); color: var(--text);
+    }
+    h2 { margin: 36px 0 16px; font-size: 24px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .badge { font-size: 12px; color: var(--accent-2); font-weight: 600; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 12px; padding: 3px 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07); color: var(--muted);
+    }
+    form {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+      display: grid; gap: 14px; max-width: 640px;
+    }
+    label { display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+    textarea { min-height: 100px; resize: vertical; }
+    #status { font-size: 14px; min-height: 20px; }
+    .ok { color: var(--ok); }
+    .err { color: var(--err); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">Brand-Lite</div>
+      <nav>
+        <a href="#portfolio" data-i18n="nav_portfolio">Portfolio</a>
+        <a href="#order" data-i18n="nav_order">Zakaz berish</a>
+        <a href="https://t.me/brand_lite_bot" target="_blank" rel="noopener" data-i18n="nav_tg">Telegram Bot</a>
+        <select id="langSelect" aria-label="Language"></select>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>
+        <span data-i18n="hero_title_pre">Biznesingiz uchun zamonaviy</span>
+        <span data-i18n="hero_title_span">sayt va botlar</span>
+      </h1>
+      <p data-i18n="hero_desc">
+        Brand-Lite — zakazga web-saytlar, portfolio, landing page va Telegram botlar tayyorlash xizmati.
+      </p>
+      <div class="actions">
+        <a class="btn" href="https://t.me/brand_lite_bot" target="_blank" rel="noopener" data-i18n="btn_tg">@brand_lite_bot ga o‘tish</a>
+        <a class="btn btn-ghost" href="#order" data-i18n="btn_site">Asosiy saytga kirish</a>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <h2 data-i18n="portfolio_title">Tayyor ishlar (Portfolio)</h2>
+      <div class="grid" id="projectsGrid"></div>
+    </section>
+
+    <section id="order">
+      <h2 data-i18n="order_title">Sayt zakaz qilish</h2>
+      <form id="orderForm">
+        <label>
+          <span data-i18n="label_name">Ismingiz</span>
+          <input id="nameInput" name="name" required placeholder="Masalan: Dawlet" />
+        </label>
+        <label>
+          <span data-i18n="label_contact">Telegram username yoki Telefon</span>
+          <input id="contactInput" name="phone_or_tg" required placeholder="@username yoki +998..." />
+        </label>
+        <label>
+          <span data-i18n="label_service">Xizmat turi</span>
+          <select id="serviceSelect" name="service"></select>
+        </label>
+        <label>
+          <span data-i18n="label_message">Loyiha haqida qisqacha</span>
+          <textarea id="messageInput" name="message" required placeholder="Qanday sayt kerakligini yozing..."></textarea>
+        </label>
+        <button class="btn" type="submit" id="submitBtn" data-i18n="btn_submit">Zakaz yuborish (JSON API)</button>
+        <div id="status"></div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    // Render URL tayyor bo'lgach shu yerga qo'ying:
+    // Masalan: "https://brend-lite-api.onrender.com"
+    const API_URL = "";
+
+    const FALLBACK_LANGS = [
+      { code: "uz", name: "O‘zbekcha", dir: "ltr" },
+      { code: "kaa", name: "Qoraqalpoqsha", dir: "ltr" },
+      { code: "kk", name: "Қазақша", dir: "ltr" },
+      { code: "ru", name: "Русский", dir: "ltr" },
+      { code: "en", name: "English", dir: "ltr" },
+      { code: "zh", name: "中文", dir: "ltr" },
+      { code: "tr", name: "Türkçe", dir: "ltr" },
+      { code: "de", name: "Deutsch", dir: "ltr" },
+      { code: "fr", name: "Français", dir: "ltr" },
+      { code: "ar", name: "العربية", dir: "rtl" }
+    ];
+
+    const FALLBACK_I18N = {
+      uz: {
+        dir: "ltr",
+        nav_portfolio: "Portfolio", nav_order: "Zakaz berish", nav_tg: "Telegram Bot",
+        hero_title_pre: "Biznesingiz uchun zamonaviy", hero_title_span: "sayt va botlar",
+        hero_desc: "Brand-Lite — zakazga web-saytlar, portfolio, landing page va Telegram botlar tayyorlash xizmati.",
+        btn_tg: "@brand_lite_bot ga o‘tish", btn_site: "Asosiy saytga kirish",
+        portfolio_title: "Tayyor ishlar (Portfolio)", order_title: "Sayt zakaz qilish",
+        label_name: "Ismingiz", ph_name: "Masalan: Dawlet",
+        label_contact: "Telegram username yoki Telefon", ph_contact: "@username yoki +998...",
+        label_service: "Xizmat turi", label_message: "Loyiha haqida qisqacha",
+        ph_message: "Qanday sayt kerakligini yozing...",
+        btn_submit: "Zakaz yuborish (JSON API)", sending: "Yuborilmoqda...",
+        order_ok: "Zakazingiz qabul qilindi! Tez orada bog'lanamiz.",
+        order_err: "API ga ulanib bo‘lmadi.", card_link: "Ko‘rish ->",
+        services: ["Landing Page", "Portfolio Sayt", "Telegram Bot", "To'liq Web Ilova"]
+      },
+      en: {
+        dir: "ltr",
+        nav_portfolio: "Portfolio", nav_order: "Order Now", nav_tg: "Telegram Bot",
+        hero_title_pre: "Modern for your business", hero_title_span: "websites & bots",
+        hero_desc: "Brand-Lite — custom websites, portfolios, landing pages, and Telegram bots on demand.",
+        btn_tg: "Open @brand_lite_bot", btn_site: "Visit main site",
+        portfolio_title: "Selected Work (Portfolio)", order_title: "Order a Website",
+        label_name: "Your Name", ph_name: "e.g. Dawlet",
+        label_contact: "Telegram username or Phone", ph_contact: "@username or +1...",
+        label_service: "Service Type", label_message: "Project Summary",
+        ph_message: "Tell us what kind of website you need...",
+        btn_submit: "Send Order (JSON API)", sending: "Sending...",
+        order_ok: "Order received! We will contact you shortly.",
+        order_err: "Could not reach the API.", card_link: "View ->",
+        services: ["Landing Page", "Portfolio Site", "Telegram Bot", "Full Web App"]
+      }
+    };
+
+    const FALLBACK_PROJECTS = [
+      {
+        id: 1, title: "Brand-Lite Agency", category: "Web / Landing",
+        description: "Zakazga sayt tayyorlash va mijozlarni jalb qilish uchun asosiy platforma.",
+        tech: ["HTML", "CSS", "JavaScript", "Vercel"], link: "https://brand-lite.vercel.app"
+      },
+      {
+        id: 2, title: "Brand-Lite Telegram Bot", category: "Telegram Bot",
+        description: "Mijozlardan zakaz qabul qilish va tezkor bog'lanish boti.",
+        tech: ["Python", "Telegram API"], link: "https://t.me/brand_lite_bot"
+      }
+    ];
+
+    let currentLang = "uz";
+    let currentDict = FALLBACK_I18N.uz;
+
+    const langSelect = document.getElementById("langSelect");
+    const serviceSelect = document.getElementById("serviceSelect");
+    const projectsGrid = document.getElementById("projectsGrid");
+    const orderForm = document.getElementById("orderForm");
+    const statusEl = document.getElementById("status");
+
+    function applyDict(dict, langCode) {
+      currentLang = langCode;
+      currentDict = dict;
+      document.documentElement.lang = langCode;
+      document.documentElement.dir = dict.dir || "ltr";
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.getElementById("nameInput").placeholder = dict.ph_name || "";
+      document.getElementById("contactInput").placeholder = dict.ph_contact || "";
+      document.getElementById("messageInput").placeholder = dict.ph_message || "";
+
+      serviceSelect.innerHTML = "";
+      (dict.services || []).forEach((s) => {
+        const opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = s;
+        serviceSelect.appendChild(opt);
+      });
+    }
+
+    function renderProjects(list) {
+      projectsGrid.innerHTML = "";
+      list.forEach((p) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="badge">${p.category || ""}</div>
+          <h3>${p.title}</h3>
+          <p style="color:var(--muted);margin:0;">${p.description}</p>
+          <div class="tags">${(p.tech || []).map((t) => `<span class="tag">${t}</span>`).join("")}</div>
+          <a href="${p.link}" target="_blank" rel="noopener" style="color:var(--accent-2);text-decoration:none;margin-top:auto;">${currentDict.card_link || "Ko‘rish ->"}</a>
+        `;
+        projectsGrid.appendChild(card);
+      });
+    }
+
+    async function loadLanguages() {
+      let langs = FALLBACK_LANGS;
+      if (API_URL) {
+        try {
+          const res = await fetch(`${API_URL}/api/languages`);
+          if (res.ok) langs = await res.json();
+        } catch (_) {}
+      }
+      langSelect.innerHTML = "";
+      langs.forEach((l) => {
+        const opt = document.createElement("option");
+        opt.value = l.code;
+        opt.textContent = l.name;
+        langSelect.appendChild(opt);
+      });
+      langSelect.value = "uz";
+    }
+
+    async function loadTranslation(lang) {
+      if (API_URL) {
+        try {
+          const res = await fetch(`${API_URL}/api/i18n/${encodeURIComponent(lang)}`);
+          if (res.ok) {
+            const data = await res.json();
+            applyDict(data, lang);
+            return;
+          }
+        } catch (_) {}
+      }
+      applyDict(FALLBACK_I18N[lang] || FALLBACK_I18N.uz, lang);
+    }
+
+    async function loadProjects() {
+      if (API_URL) {
+        try {
+          const res = await fetch(`${API_URL}/api/projects`);
+          if (res.ok) {
+            renderProjects(await res.json());
+            return;
+          }
+        } catch (_) {}
+      }
+      renderProjects(FALLBACK_PROJECTS);
+    }
+
+    langSelect.addEventListener("change", async () => {
+      await loadTranslation(langSelect.value);
+      await loadProjects();
+    });
+
+    orderForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusEl.className = "";
+      statusEl.textContent = currentDict.sending || "Yuborilmoqda...";
+
+      if (!API_URL) {
+        statusEl.className = "err";
+        statusEl.textContent = "Avval API_URL ga Render manzilini kiriting.";
+        return;
+      }
+
+      const payload = {
+        name: document.getElementById("nameInput").value.trim(),
+        phone_or_tg: document.getElementById("contactInput").value.trim(),
+        service: serviceSelect.value,
+        message: document.getElementById("messageInput").value.trim(),
+        lang: currentLang
+      };
+
+      try {
+        const res = await fetch(`${API_URL}/api/order`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        statusEl.className = "ok";
+        statusEl.textContent = currentDict.order_ok || "Zakazingiz qabul qilindi!";
+        orderForm.reset();
+      } catch (_) {
+        statusEl.className = "err";
+        statusEl.textContent = currentDict.order_err || "API ga ulanib bo‘lmadi.";
+      }
+    });
+
+    (async function init() {
+      await loadLanguages();
+      await loadTranslation("uz");
+      await loadProjects();
+    })();
+  </script>
+</body>
+</html>
